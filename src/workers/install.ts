@@ -5,7 +5,9 @@ import { homedir } from '../compat.ts';
 import type { InstallCallback, InstallOptions, InstallResult } from '../types.ts';
 
 const DEFAULT_STORAGE_PATH = path.join(homedir(), '.nvu');
-const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const _require = typeof require !== 'undefined' && require !== global.require ? require : Module.createRequire(import.meta.url);
 
 type ResolveVersionsFn = (expr: string, opts: InstallOptions, cb: (err?: Error | null, versions?: string[]) => void) => void;
 type InstallReleaseFn = ((version: string, opts: object, cb: (error?: Error | null) => void) => void) & { createResult: (opts: object, version: string) => InstallResult };
