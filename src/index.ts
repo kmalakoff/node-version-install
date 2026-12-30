@@ -1,6 +1,6 @@
 import type { InstallCallback, InstallOptions, InstallResult } from './types.ts';
 import worker from './workers/install.ts';
-import workerSync from './workers/installSync.ts';
+import workerSync from './workers/install-sync.ts';
 
 export type * from './types.ts';
 
